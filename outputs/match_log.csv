@@ -1,0 +1,153 @@
+season,date,matchday,venue,opponent,goals_for,goals_against,ht_goals_for,ht_goals_against,result,points
+2020-21,2020-09-19,2,Home,Crystal Palace,1,3,0.0,1.0,L,0
+2020-21,2020-09-26,3,Away,Brighton & Hove Albion,3,2,1.0,1.0,W,3
+2020-21,2020-10-04,4,Home,Tottenham Hotspur,1,6,1.0,4.0,L,0
+2020-21,2020-10-17,5,Away,Newcastle United,4,1,1.0,1.0,W,3
+2020-21,2020-10-24,6,Home,Chelsea,0,0,,,D,1
+2020-21,2020-11-01,7,Home,Arsenal,0,1,0.0,0.0,L,0
+2020-21,2020-11-07,8,Away,Everton,3,1,2.0,1.0,W,3
+2020-21,2020-11-21,9,Home,West Bromwich Albion,1,0,0.0,0.0,W,3
+2020-21,2020-11-29,10,Away,Southampton,3,2,0.0,2.0,W,3
+2020-21,2020-12-05,11,Away,West Ham United,3,1,0.0,1.0,W,3
+2020-21,2020-12-12,12,Home,Manchester City,0,0,,,D,1
+2020-21,2020-12-17,13,Away,Sheffield United,3,2,2.0,1.0,W,3
+2020-21,2020-12-20,14,Home,Leeds United,6,2,4.0,1.0,W,3
+2020-21,2020-12-26,15,Away,Leicester City,2,2,1.0,1.0,D,1
+2020-21,2020-12-29,16,Home,Wolverhampton Wanderers,1,0,0.0,0.0,W,3
+2020-21,2021-01-01,17,Home,Aston Villa,2,1,1.0,0.0,W,3
+2020-21,2021-01-12,1,Away,Burnley,1,0,0.0,0.0,W,3
+2020-21,2021-01-17,19,Away,Liverpool,0,0,,,D,1
+2020-21,2021-01-20,18,Away,Fulham,2,1,1.0,1.0,W,3
+2020-21,2021-01-27,20,Home,Sheffield United,1,2,0.0,1.0,L,0
+2020-21,2021-01-30,21,Away,Arsenal,0,0,,,D,1
+2020-21,2021-02-02,22,Home,Southampton,9,0,4.0,0.0,W,3
+2020-21,2021-02-06,23,Home,Everton,3,3,2.0,0.0,D,1
+2020-21,2021-02-14,24,Away,West Bromwich Albion,1,1,1.0,1.0,D,1
+2020-21,2021-02-21,25,Home,Newcastle United,3,1,1.0,1.0,W,3
+2020-21,2021-02-28,26,Away,Chelsea,0,0,,,D,1
+2020-21,2021-03-03,29,Away,Crystal Palace,0,0,,,D,1
+2020-21,2021-03-07,27,Away,Manchester City,2,0,1.0,0.0,W,3
+2020-21,2021-03-14,28,Home,West Ham United,1,0,0.0,0.0,W,3
+2020-21,2021-04-04,30,Home,Brighton & Hove Albion,2,1,0.0,1.0,W,3
+2020-21,2021-04-11,31,Away,Tottenham Hotspur,3,1,0.0,1.0,W,3
+2020-21,2021-04-18,32,Home,Burnley,3,1,0.0,0.0,W,3
+2020-21,2021-04-25,33,Away,Leeds United,0,0,,,D,1
+2020-21,2021-05-09,35,Away,Aston Villa,3,1,0.0,1.0,W,3
+2020-21,2021-05-11,36,Home,Leicester City,1,2,1.0,1.0,L,0
+2020-21,2021-05-13,34,Home,Liverpool,2,4,1.0,2.0,L,0
+2020-21,2021-05-18,37,Home,Fulham,1,1,1.0,0.0,D,1
+2020-21,2021-05-23,38,Away,Wolverhampton Wanderers,2,1,2.0,1.0,W,3
+2021-22,2021-08-14,1,Home,Leeds United,5,1,1.0,0.0,W,3
+2021-22,2021-08-22,2,Away,Southampton,1,1,0.0,1.0,D,1
+2021-22,2021-08-29,3,Away,Wolverhampton Wanderers,1,0,0.0,0.0,W,3
+2021-22,2021-09-11,4,Home,Newcastle United,4,1,1.0,0.0,W,3
+2021-22,2021-09-19,5,Away,West Ham United,2,1,1.0,1.0,W,3
+2021-22,2021-09-25,6,Home,Aston Villa,0,1,0.0,0.0,L,0
+2021-22,2021-10-02,7,Home,Everton,1,1,1.0,0.0,D,1
+2021-22,2021-10-16,8,Away,Leicester City,2,4,1.0,1.0,L,0
+2021-22,2021-10-24,9,Home,Liverpool,0,5,0.0,4.0,L,0
+2021-22,2021-10-30,10,Away,Tottenham Hotspur,3,0,1.0,0.0,W,3
+2021-22,2021-11-06,11,Home,Manchester City,0,2,0.0,2.0,L,0
+2021-22,2021-11-20,12,Away,Watford,1,4,0.0,2.0,L,0
+2021-22,2021-11-28,13,Away,Chelsea,1,1,0.0,0.0,D,1
+2021-22,2021-12-02,14,Home,Arsenal,3,2,1.0,1.0,W,3
+2021-22,2021-12-05,15,Home,Crystal Palace,1,0,0.0,0.0,W,3
+2021-22,2021-12-11,16,Away,Norwich City,1,0,0.0,0.0,W,3
+2021-22,2021-12-27,19,Away,Newcastle United,1,1,0.0,1.0,D,1
+2021-22,2021-12-30,20,Home,Burnley,3,1,3.0,1.0,W,3
+2021-22,2022-01-03,21,Home,Wolverhampton Wanderers,0,1,0.0,0.0,L,0
+2021-22,2022-01-15,22,Away,Aston Villa,2,2,1.0,0.0,D,1
+2021-22,2022-01-19,17,Away,Brentford,3,1,0.0,0.0,W,3
+2021-22,2022-01-22,23,Home,West Ham United,1,0,0.0,0.0,W,3
+2021-22,2022-02-08,24,Away,Burnley,1,1,1.0,0.0,D,1
+2021-22,2022-02-12,25,Home,Southampton,1,1,1.0,0.0,D,1
+2021-22,2022-02-15,18,Home,Brighton & Hove Albion,2,0,0.0,0.0,W,3
+2021-22,2022-02-20,26,Away,Leeds United,4,2,2.0,0.0,W,3
+2021-22,2022-02-26,27,Home,Watford,0,0,,,D,1
+2021-22,2022-03-06,28,Away,Manchester City,1,4,1.0,2.0,L,0
+2021-22,2022-03-12,29,Home,Tottenham Hotspur,3,2,2.0,1.0,W,3
+2021-22,2022-04-02,31,Home,Leicester City,1,1,0.0,0.0,D,1
+2021-22,2022-04-09,32,Away,Everton,0,1,0.0,1.0,L,0
+2021-22,2022-04-16,33,Home,Norwich City,3,2,2.0,1.0,W,3
+2021-22,2022-04-19,30,Away,Liverpool,0,4,0.0,2.0,L,0
+2021-22,2022-04-23,34,Away,Arsenal,1,3,1.0,2.0,L,0
+2021-22,2022-04-28,37,Home,Chelsea,1,1,0.0,0.0,D,1
+2021-22,2022-05-02,35,Home,Brentford,3,0,1.0,0.0,W,3
+2021-22,2022-05-07,36,Away,Brighton & Hove Albion,0,4,0.0,1.0,L,0
+2021-22,2022-05-22,38,Away,Crystal Palace,0,1,0.0,1.0,L,0
+2022-23,2022-08-07,1,Home,Brighton & Hove Albion,1,2,0.0,2.0,L,0
+2022-23,2022-08-13,2,Away,Brentford,0,4,0.0,4.0,L,0
+2022-23,2022-08-22,3,Home,Liverpool,2,1,1.0,0.0,W,3
+2022-23,2022-08-27,4,Away,Southampton,1,0,0.0,0.0,W,3
+2022-23,2022-09-01,5,Away,Leicester City,1,0,1.0,0.0,W,3
+2022-23,2022-09-04,6,Home,Arsenal,3,1,1.0,0.0,W,3
+2022-23,2022-10-02,9,Away,Manchester City,3,6,0.0,4.0,L,0
+2022-23,2022-10-09,10,Away,Everton,2,1,2.0,1.0,W,3
+2022-23,2022-10-16,11,Home,Newcastle United,0,0,,,D,1
+2022-23,2022-10-19,12,Home,Tottenham Hotspur,2,0,0.0,0.0,W,3
+2022-23,2022-10-22,13,Away,Chelsea,1,1,0.0,0.0,D,1
+2022-23,2022-10-30,14,Home,West Ham United,1,0,1.0,0.0,W,3
+2022-23,2022-11-06,15,Away,Aston Villa,1,3,1.0,2.0,L,0
+2022-23,2022-11-13,16,Away,Fulham,2,1,1.0,0.0,W,3
+2022-23,2022-12-27,17,Home,Nottingham Forest,3,0,2.0,0.0,W,3
+2022-23,2022-12-31,18,Away,Wolverhampton Wanderers,1,0,0.0,0.0,W,3
+2022-23,2023-01-03,19,Home,Bournemouth,3,0,1.0,0.0,W,3
+2022-23,2023-01-14,20,Home,Manchester City,2,1,0.0,0.0,W,3
+2022-23,2023-01-18,7,Away,Crystal Palace,1,1,1.0,0.0,D,1
+2022-23,2023-01-22,21,Away,Arsenal,2,3,1.0,1.0,L,0
+2022-23,2023-02-04,22,Home,Crystal Palace,2,1,1.0,0.0,W,3
+2022-23,2023-02-08,8,Home,Leeds United,2,2,0.0,1.0,D,1
+2022-23,2023-02-12,23,Away,Leeds United,2,0,0.0,0.0,W,3
+2022-23,2023-02-19,24,Home,Leicester City,3,0,1.0,0.0,W,3
+2022-23,2023-03-05,26,Away,Liverpool,0,7,0.0,1.0,L,0
+2022-23,2023-03-12,27,Home,Southampton,0,0,,,D,1
+2022-23,2023-04-02,29,Away,Newcastle United,0,2,0.0,0.0,L,0
+2022-23,2023-04-05,25,Home,Brentford,1,0,1.0,0.0,W,3
+2022-23,2023-04-08,30,Home,Everton,2,0,1.0,0.0,W,3
+2022-23,2023-04-16,31,Away,Nottingham Forest,2,0,1.0,0.0,W,3
+2022-23,2023-04-27,33,Away,Tottenham Hotspur,2,2,2.0,0.0,D,1
+2022-23,2023-04-30,34,Home,Aston Villa,1,0,1.0,0.0,W,3
+2022-23,2023-05-04,28,Away,Brighton & Hove Albion,0,1,0.0,0.0,L,0
+2022-23,2023-05-07,35,Away,West Ham United,0,1,0.0,1.0,L,0
+2022-23,2023-05-13,36,Home,Wolverhampton Wanderers,2,0,1.0,0.0,W,3
+2022-23,2023-05-20,37,Away,Bournemouth,1,0,1.0,0.0,W,3
+2022-23,2023-05-25,32,Home,Chelsea,4,1,2.0,0.0,W,3
+2022-23,2023-05-28,38,Home,Fulham,2,1,1.0,1.0,W,3
+2023-24,2023-08-14,1,Home,Wolverhampton Wanderers,1,0,0.0,0.0,W,3
+2023-24,2023-08-19,2,Away,Tottenham Hotspur,0,2,0.0,0.0,L,0
+2023-24,2023-08-26,3,Home,Nottingham Forest,3,2,1.0,2.0,W,3
+2023-24,2023-09-03,4,Away,Arsenal,1,3,1.0,1.0,L,0
+2023-24,2023-09-16,5,Home,Brighton & Hove Albion,1,3,0.0,1.0,L,0
+2023-24,2023-09-23,6,Away,Burnley,1,0,1.0,0.0,W,3
+2023-24,2023-09-30,7,Home,Crystal Palace,0,1,0.0,1.0,L,0
+2023-24,2023-10-07,8,Home,Brentford,2,1,0.0,1.0,W,3
+2023-24,2023-10-21,9,Away,Sheffield United,2,1,1.0,1.0,W,3
+2023-24,2023-10-29,10,Home,Manchester City,0,3,0.0,1.0,L,0
+2023-24,2023-11-04,11,Away,Fulham,1,0,0.0,0.0,W,3
+2023-24,2023-11-11,12,Home,Luton Town,1,0,0.0,0.0,W,3
+2023-24,2023-11-26,13,Away,Everton,3,0,1.0,0.0,W,3
+2023-24,2023-12-02,14,Away,Newcastle United,0,1,0.0,0.0,L,0
+2023-24,2023-12-06,15,Home,Chelsea,2,1,1.0,1.0,W,3
+2023-24,2023-12-09,16,Home,Bournemouth,0,3,0.0,1.0,L,0
+2023-24,2023-12-17,17,Away,Liverpool,0,0,,,D,1
+2023-24,2023-12-23,18,Away,West Ham United,0,2,0.0,0.0,L,0
+2023-24,2023-12-26,19,Home,Aston Villa,3,2,0.0,2.0,W,3
+2023-24,2023-12-30,20,Away,Nottingham Forest,1,2,0.0,0.0,L,0
+2023-24,2024-01-14,21,Home,Tottenham Hotspur,2,2,2.0,1.0,D,1
+2023-24,2024-02-01,22,Away,Wolverhampton Wanderers,4,3,2.0,0.0,W,3
+2023-24,2024-02-04,23,Home,West Ham United,3,0,1.0,0.0,W,3
+2023-24,2024-02-11,24,Away,Aston Villa,2,1,1.0,0.0,W,3
+2023-24,2024-02-18,25,Away,Luton Town,2,1,2.0,1.0,W,3
+2023-24,2024-02-24,26,Home,Fulham,1,2,0.0,0.0,L,0
+2023-24,2024-03-03,27,Away,Manchester City,1,3,1.0,0.0,L,0
+2023-24,2024-03-09,28,Home,Everton,2,0,2.0,0.0,W,3
+2023-24,2024-03-30,30,Away,Brentford,1,1,0.0,0.0,D,1
+2023-24,2024-04-04,31,Away,Chelsea,3,4,2.0,2.0,L,0
+2023-24,2024-04-07,32,Home,Liverpool,2,2,0.0,1.0,D,1
+2023-24,2024-04-13,33,Away,Bournemouth,2,2,1.0,2.0,D,1
+2023-24,2024-04-24,29,Home,Sheffield United,4,2,1.0,1.0,W,3
+2023-24,2024-04-27,35,Home,Burnley,1,1,0.0,0.0,D,1
+2023-24,2024-05-06,36,Away,Crystal Palace,0,4,0.0,2.0,L,0
+2023-24,2024-05-12,37,Home,Arsenal,0,1,0.0,1.0,L,0
+2023-24,2024-05-15,34,Home,Newcastle United,3,2,1.0,0.0,W,3
+2023-24,2024-05-19,38,Away,Brighton & Hove Albion,2,0,0.0,0.0,W,3

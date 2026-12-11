@@ -1,91 +1,84 @@
-import sys, os
+"""Manchester United Premier League performance, 2020-21 to 2023-24.
+
+Uses real match results (openfootball, public domain) stored in data/.
+"""
+import os
+import sys
+
 sys.path.insert(0, 'src')
 os.makedirs('outputs', exist_ok=True)
 
-from data_generator import generate_matches, generate_scorers, save_to_db, query
+import pandas as pd
+from database import save_to_db, query
+from charts import build_dashboard
 
-print("=" * 55)
-print("  Manchester United Performance Analytics (2020-2024)")
-print("=" * 55)
+matches = pd.read_csv('data/man_united_matches.csv', parse_dates=['date'])
+save_to_db(matches, 'matches')
 
-matches  = generate_matches()
-scorers  = generate_scorers()
-save_to_db(matches, scorers)
+print('=' * 60)
+print('  Manchester United — Premier League 2020-21 to 2023-24')
+print('=' * 60)
+print(f'  Matches: {len(matches)}  |  Seasons: {matches.season.nunique()}  |  '
+      f'Opponents: {matches.opponent.nunique()}')
 
-total = len(matches)
-print(f"\n  Matches loaded : {total}")
-print(f"  Seasons        : 4  (2020-21 → 2023-24)")
-print(f"  Scorers loaded : {len(scorers)}")
-
-# ── Season summary
-print("\n--- Season-by-Season Record ---")
-r = query("""
+seasons = query("""
     SELECT season,
-           SUM(CASE WHEN result='W' THEN 1 ELSE 0 END) AS wins,
-           SUM(CASE WHEN result='D' THEN 1 ELSE 0 END) AS draws,
-           SUM(CASE WHEN result='L' THEN 1 ELSE 0 END) AS losses,
-           SUM(goals_for)     AS goals_for,
-           SUM(goals_against) AS goals_against,
-           SUM(points)        AS points
+           SUM(result = 'W') AS wins, SUM(result = 'D') AS draws, SUM(result = 'L') AS losses,
+           SUM(goals_for) AS goals_for, SUM(goals_against) AS goals_against,
+           SUM(goals_for) - SUM(goals_against) AS goal_diff,
+           SUM(points) AS points,
+           ROUND(1.0 * SUM(points) / COUNT(*), 2) AS points_per_game
+    FROM matches GROUP BY season ORDER BY season
+""")
+print('\n--- Season record ---')
+print(seasons.to_string(index=False))
+
+venue = query("""
+    SELECT venue, COUNT(*) AS played,
+           ROUND(100.0 * SUM(result = 'W') / COUNT(*), 1) AS win_pct,
+           ROUND(AVG(goals_for), 2) AS goals_scored_pg,
+           ROUND(AVG(goals_against), 2) AS goals_conceded_pg,
+           ROUND(1.0 * SUM(points) / COUNT(*), 2) AS points_per_game
+    FROM matches GROUP BY venue ORDER BY venue DESC
+""")
+print('\n--- Home vs away ---')
+print(venue.to_string(index=False))
+
+halftime = query("""
+    SELECT CASE WHEN ht_goals_for > ht_goals_against THEN 'Leading'
+                WHEN ht_goals_for = ht_goals_against THEN 'Level'
+                ELSE 'Trailing' END AS at_half_time,
+           COUNT(*) AS matches,
+           SUM(result = 'W') AS won, SUM(result = 'D') AS drew, SUM(result = 'L') AS lost,
+           ROUND(1.0 * SUM(points) / COUNT(*), 2) AS points_per_game
     FROM matches
-    GROUP BY season
-    ORDER BY season
+    WHERE ht_goals_for IS NOT NULL
+    GROUP BY at_half_time ORDER BY points_per_game DESC
 """)
-print(r.to_string(index=False))
+n_ht = int(halftime['matches'].sum())
+print(f'\n--- Half-time position vs final result ({n_ht} matches with a recorded half-time score) ---')
+print(halftime.to_string(index=False))
 
-# ── Home vs Away
-print("\n--- Home vs Away Performance ---")
-r2 = query("""
-    SELECT venue,
-           COUNT(*) AS played,
-           SUM(CASE WHEN result='W' THEN 1 ELSE 0 END) AS wins,
-           ROUND(AVG(goals_for), 2)     AS avg_goals_scored,
-           ROUND(AVG(goals_against), 2) AS avg_goals_conceded,
-           SUM(points) AS total_points
-    FROM matches
-    GROUP BY venue
+opponents = query("""
+    SELECT opponent, COUNT(*) AS played, SUM(result = 'W') AS wins,
+           SUM(result = 'L') AS losses, SUM(points) AS points,
+           ROUND(1.0 * SUM(points) / COUNT(*), 2) AS points_per_game
+    FROM matches GROUP BY opponent HAVING played >= 8
+    ORDER BY points_per_game DESC, opponent
 """)
-print(r2.to_string(index=False))
+print('\n--- Opponents faced in all four seasons (8 matches each), by points per game ---')
+print(opponents.to_string(index=False))
 
-# ── Top 10 opponents by win rate (min 4 matches)
-print("\n--- Win Rate by Opponent (top 10, min 4 matches) ---")
-r3 = query("""
-    SELECT opponent,
-           COUNT(*) AS played,
-           SUM(CASE WHEN result='W' THEN 1 ELSE 0 END) AS wins,
-           ROUND(100.0 * SUM(CASE WHEN result='W' THEN 1 ELSE 0 END) / COUNT(*), 1) AS win_pct
-    FROM matches
-    GROUP BY opponent
-    HAVING played >= 4
-    ORDER BY win_pct DESC
-    LIMIT 10
+big_six = query("""
+    SELECT CASE WHEN opponent IN ('Arsenal', 'Chelsea', 'Liverpool', 'Manchester City',
+                                  'Tottenham Hotspur') THEN 'Big Six rivals' ELSE 'Rest of league' END AS opposition,
+           COUNT(*) AS played, ROUND(1.0 * SUM(points) / COUNT(*), 2) AS points_per_game,
+           SUM(goals_for) AS goals_for, SUM(goals_against) AS goals_against
+    FROM matches GROUP BY opposition
 """)
-print(r3.to_string(index=False))
+print('\n--- Big Six rivals vs rest of the league ---')
+print(big_six.to_string(index=False))
 
-# ── Top scorers overall
-print("\n--- Top Scorers Across All Seasons ---")
-r4 = query("""
-    SELECT player,
-           SUM(goals)   AS total_goals,
-           SUM(assists) AS total_assists,
-           SUM(apps)    AS apps
-    FROM scorers
-    GROUP BY player
-    ORDER BY total_goals DESC
-""")
-print(r4.to_string(index=False))
-
-# ── Goals scored vs conceded by season
-print("\n--- Goals For vs Against by Season ---")
-r5 = query("""
-    SELECT season,
-           SUM(goals_for)                         AS gf,
-           SUM(goals_against)                     AS ga,
-           SUM(goals_for) - SUM(goals_against)    AS goal_diff
-    FROM matches
-    GROUP BY season
-    ORDER BY season
-""")
-print(r5.to_string(index=False))
-
-print("\n✓  Analysis complete. Database saved to outputs/data.db")
+matches.to_csv('outputs/match_log.csv', index=False)
+build_dashboard(matches, seasons, venue, halftime, opponents, big_six)
+print('\nDone — open outputs/manutd_dashboard.html')

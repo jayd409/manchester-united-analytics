@@ -1,30 +1,57 @@
-# Manchester United Analytics
+# Manchester United Performance Analytics
 
-Analyzes 152 matches across 4 Premier League seasons (2020-2024). Identifies home advantage (58% win rate vs. 28% away), top scorers (Ronaldo 26 goals/season), and tactical patterns enabling performance forecasting.
+Four seasons of real Manchester United Premier League results, broken down by season, venue, opponent and half-time position, to see what separated the good years from the frustrating ones.
 
-## Business Question
-What tactical patterns and player performance metrics drive match outcomes?
+**Live case study:** https://jayd409.github.io/projects/manchester-united-analytics/
 
-## Key Findings
-- 152 matches across 4 PL seasons (2020-2024): 58 wins (38%), 37 draws (24%), 57 losses (38%)
-- Home advantage: 58% win rate at Old Trafford vs. 28% away; +1.2 goals differential
-- Top scorers: Ronaldo 26/season avg, Rashford 12/season; striker performance explains 40% of wins
-- Tactical trends: 4-2-3-1 formation 52% win rate vs. 3-5-2 at 41%; possession >55% correlates 0.68 with wins
+## Business question
+What separated Manchester United's better Premier League seasons from the weaker ones between 2020-21 and 2023-24?
 
-## How to Run
+## Approach
+- Extracts all 152 Manchester United league matches from openfootball's public-domain results (scripts/build_dataset.py).
+- Loads them into SQLite and analyses season records, home vs away form, half-time position and opponents with SQL.
+- Plots a rolling ten-match points-per-game form line across all four seasons.
+
+## Key results
+- Points by season: 74 (2020-21), 58 (2021-22), 75 (2022-23) and 60 (2023-24).
+- Home win rate 57.9% versus 44.7% away.
+- When leading at half-time, United won 40 of 50 matches; when trailing they won 8 of 38.
+- Against Big Six rivals they averaged 1.13 points per game, against 1.98 versus the rest of the league.
+
+## Data
+Real match results from openfootball (https://github.com/openfootball/england), public domain. Eleven matches have no half-time score in the source and are excluded from the half-time analysis.
+
+## How to run
+Requires Python 3.9 or newer.
+
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-python3 main.py
+git clone https://github.com/jayd409/manchester-united-analytics.git
+cd manchester-united-analytics
+pip install -r requirements.txt
+python main.py
 ```
-Open `outputs/manutd_dashboard.html` in your browser.
 
-## Project Structure
-- **src/data_generator.py** - Match results, scorer data across seasons
-- **src/charts.py** - Win/draw/loss analysis, scorer rankings, tactical heatmaps
-- **src/database.py** - Match persistence and querying
+Then open `outputs/manutd_dashboard.html` in a browser.
 
-## Tech Stack
-Python, Pandas, NumPy, Matplotlib, Seaborn, SQLite
+## Outputs
+- `outputs/manutd_dashboard.html`
+- `outputs/match_log.csv`
+- `outputs/data.db` (SQLite database)
+
+## Project structure
+```
+.gitignore
+data/man_united_matches.csv
+main.py
+requirements.txt
+scripts/build_dataset.py
+src/charts.py
+src/database.py
+src/utils.py
+```
+
+## Tech stack
+Python, pandas, SQLite, Matplotlib, Seaborn
 
 ## Author
-Jay Desai · [jayd409@gmail.com](mailto:jayd409@gmail.com) · [Portfolio](https://jayd409.github.io)
+Jay Desai · [desai.p.jay@gmail.com](mailto:desai.p.jay@gmail.com) · [Portfolio](https://jayd409.github.io) · [GitHub](https://github.com/jayd409)
